@@ -1,116 +1,116 @@
-/* Generated with: rougify style github / github.dark (Rouge 4.7.0). The two are merged into light-dark(light, dark) pairs. Block background removed: pre uses --code-bg. */
+/* Rules from: rougify style github (Rouge 4.7.0). Colours are light-dark() pairs chosen to match the "Novel" and "Clear Dark" themes in custom.css. Block background removed: pre uses --code-bg. */
 .highlight table td { padding: 5px; }
 .highlight table pre { margin: 0; }
 .highlight, .highlight .w {
-  color: light-dark(#24292f, #c9d1d9);
+  color: light-dark(#4d2f2d, #e6e6e6);
 }
 .highlight .k, .highlight .kd, .highlight .kn, .highlight .kp, .highlight .kr, .highlight .kt, .highlight .kv {
-  color: light-dark(#cf222e, #ff7b72);
+  color: light-dark(#933a21, #df6c5a);
 }
 .highlight .gr {
-  color: light-dark(#f6f8fa, #f0f6fc);
+  color: light-dark(#8a1f17, #e5eff5);
 }
 .highlight .gd {
-  color: light-dark(#82071e, #ffdcd7);
-  background-color: light-dark(#ffebe9, #67060c);
+  color: light-dark(#8a1f17, #e5eff5);
+  background-color: light-dark(#e8c8b8, #5c3a3d);
 }
 .highlight .nb {
-  color: light-dark(#953800, #ffa657);
+  color: light-dark(#7a5000, #e5c872);
 }
 .highlight .nc {
-  color: light-dark(#953800, #ffa657);
+  color: light-dark(#7a5000, #e5c872);
 }
 .highlight .no {
-  color: light-dark(#953800, #ffa657);
+  color: light-dark(#7a5000, #e5c872);
 }
 .highlight .nn {
-  color: light-dark(#953800, #ffa657);
+  color: light-dark(#7a5000, #e5c872);
 }
 .highlight .sr {
-  color: light-dark(#116329, #7ee787);
+  color: light-dark(#4a5f18, #79be7e);
 }
 .highlight .na {
-  color: light-dark(#116329, #7ee787);
+  color: light-dark(#4a5f18, #79be7e);
 }
 .highlight .nt {
-  color: light-dark(#116329, #7ee787);
+  color: light-dark(#4a5f18, #79be7e);
 }
 .highlight .gi {
-  color: light-dark(#116329, #aff5b4);
-  background-color: light-dark(#dafbe1, #033a16);
+  color: light-dark(#4a5f18, #e5eff5);
+  background-color: light-dark(#d0d8ae, #2f4f45);
 }
 .highlight .ges {
   font-weight: bold;
   font-style: italic;
 }
 .highlight .kc {
-  color: light-dark(#0550ae, #79c0ff);
+  color: light-dark(#2c5480, #67b5ed);
 }
 .highlight .l, .highlight .ld, .highlight .m, .highlight .mb, .highlight .mf, .highlight .mh, .highlight .mi, .highlight .il, .highlight .mo, .highlight .mx {
-  color: light-dark(#0550ae, #79c0ff);
+  color: light-dark(#2c5480, #67b5ed);
 }
 .highlight .sb {
-  color: light-dark(#0550ae, #79c0ff);
+  color: light-dark(#2c5480, #67b5ed);
 }
 .highlight .bp {
-  color: light-dark(#0550ae, #79c0ff);
+  color: light-dark(#2c5480, #67b5ed);
 }
 .highlight .ne {
-  color: light-dark(#0550ae, #79c0ff);
+  color: light-dark(#2c5480, #67b5ed);
 }
 .highlight .nl {
-  color: light-dark(#0550ae, #79c0ff);
+  color: light-dark(#2c5480, #67b5ed);
 }
 .highlight .py {
-  color: light-dark(#0550ae, #79c0ff);
+  color: light-dark(#2c5480, #67b5ed);
 }
 .highlight .nv, .highlight .vc, .highlight .vg, .highlight .vi, .highlight .vm {
-  color: light-dark(#0550ae, #79c0ff);
+  color: light-dark(#2c5480, #67b5ed);
 }
 .highlight .o, .highlight .ow {
-  color: light-dark(#0550ae, #79c0ff);
+  color: light-dark(#2c5480, #67b5ed);
 }
 .highlight .gh {
-  color: light-dark(#0550ae, #1f6feb);
+  color: light-dark(#2c5480, #67b5ed);
   font-weight: bold;
 }
 .highlight .gu {
-  color: light-dark(#0550ae, #1f6feb);
+  color: light-dark(#2c5480, #67b5ed);
   font-weight: bold;
 }
 .highlight .s, .highlight .sa, .highlight .sc, .highlight .dl, .highlight .sd, .highlight .s2, .highlight .se, .highlight .sh, .highlight .sx, .highlight .s1, .highlight .ss {
-  color: light-dark(#0a3069, #a5d6ff);
+  color: light-dark(#28595e, #84dde0);
 }
 .highlight .nd {
-  color: light-dark(#8250df, #d2a8ff);
+  color: light-dark(#7a3b78, #d389e5);
 }
 .highlight .nf, .highlight .fm {
-  color: light-dark(#8250df, #d2a8ff);
+  color: light-dark(#7a3b78, #d389e5);
 }
 .highlight .err {
-  color: light-dark(#f6f8fa, #f0f6fc);
-  background-color: light-dark(#82071e, #8e1519);
+  color: light-dark(#fbf6e6, #e5eff5);
+  background-color: light-dark(#8a1f17, #8f4338);
 }
 .highlight .c, .highlight .ch, .highlight .cd, .highlight .cm, .highlight .cp, .highlight .cpf, .highlight .c1, .highlight .cs {
-  color: light-dark(#6e7781, #8b949e);
+  color: light-dark(#6a5648, #9aa8b5);
 }
 .highlight .gl {
-  color: light-dark(#6e7781, #8b949e);
+  color: light-dark(#6a5648, #9aa8b5);
 }
 .highlight .gt {
-  color: light-dark(#6e7781, #8b949e);
+  color: light-dark(#6a5648, #9aa8b5);
 }
 .highlight .ni {
-  color: light-dark(#24292f, #c9d1d9);
+  color: light-dark(#4d2f2d, #e6e6e6);
 }
 .highlight .si {
-  color: light-dark(#24292f, #c9d1d9);
+  color: light-dark(#4d2f2d, #e6e6e6);
 }
 .highlight .ge {
-  color: light-dark(#24292f, #c9d1d9);
+  color: light-dark(#4d2f2d, #e6e6e6);
   font-style: italic;
 }
 .highlight .gs {
-  color: light-dark(#24292f, #c9d1d9);
+  color: light-dark(#4d2f2d, #e6e6e6);
   font-weight: bold;
 }
