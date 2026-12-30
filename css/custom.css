@@ -317,6 +317,16 @@ img { max-width: 100%; height: auto; }
   border: 1px solid var(--border);
 }
 
+/* 168px-wide pixel art: 672px is an exact 4x, so pixels stay square on desktop. */
+.pixel-scene { margin: 34px 0; }
+.pixel-scene canvas {
+  display: block;
+  width: 100%;
+  max-width: 672px;
+  margin: 0 auto;
+  image-rendering: pixelated;
+}
+
 table {
   width: 100%;
   border-collapse: collapse;
