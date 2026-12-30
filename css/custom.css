@@ -414,30 +414,26 @@ h1 .read-time::before { content: "~ "; color: var(--accent); }
 .post-nav-link:hover .post-nav-title { color: var(--accent); }
 
 /* ---------- 404 ---------- */
-.notfound .eyebrow {
+.notfound { margin-bottom: 44px; }
+.notfound-code {
   font-family: var(--mono);
-  font-size: 13px;
-  color: var(--muted);
-  margin-bottom: 14px;
+  font-size: 88px;
+  font-weight: 600;
+  letter-spacing: -4px;
+  line-height: 1;
+  color: var(--accent);
+  margin: 0 0 24px;
 }
-.notfound h1 { font-size: 26px; margin-bottom: .8em; }
-.notfound-shell {
-  color: var(--muted);
-  line-height: 1.6;
-  font-size: 13.5px;
-}
-.notfound-links {
-  font-family: var(--mono);
-  font-size: 14px;
-  margin-top: 28px;
-}
-.notfound-links .sep { color: var(--border); margin: 0 8px; }
+.notfound h1 { font-size: 26px; margin-bottom: .6em; }
+.notfound p:last-child { color: var(--muted); margin: 0; }
+.notfound code { overflow-wrap: anywhere; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 540px) {
   body { font-size: 16px; }
   .masthead { padding-top: 22px; gap: 8px; }
   .brand { font-size: 17px; }
+  .notfound-code { font-size: 68px; }
   .nav { font-size: 13.5px; gap: 12px; }
   .post-item .date { margin-left: 0; width: 100%; }
   .post-nav { flex-direction: column; }

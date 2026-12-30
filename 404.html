@@ -4,16 +4,32 @@ title: 404
 permalink: /404.html
 ---
 <section class="notfound">
-	<p class="eyebrow">error</p>
-	<h1>404: command not found</h1>
-	<pre class="notfound-shell">cd {{ page.url | default: "the-page-you-wanted" }}
-cd: no such file or directory</pre>
-	<p>The path you followed doesn't resolve. It may have moved, or never existed.</p>
-	<p class="notfound-links">
-		<a href="/">home</a>
-		<span class="sep">&middot;</span>
-		<a href="/blog">blog</a>
-		<span class="sep">&middot;</span>
-		<a href="/tags/"># tags</a>
-	</p>
+	<p class="notfound-code">404</p>
+	<h1>I don't know this page.</h1>
+	<p>I could make something up, but that's how we got here.<br>
+	<span id="notfound-path">Nothing exists here.</span></p>
 </section>
+
+<p class="section-label">recent posts</p>
+<ul class="post-list">
+	{% for post in site.posts limit:3 %}
+	<li>
+		<div class="post-item">
+			<a class="title" href="{{ post.url }}">{{ post.title }}</a>
+			<span class="date">{{ post.date | date: "%Y-%m-%d" }}</span>
+		</div>
+	</li>
+	{% endfor %}
+</ul>
+
+<script>
+(function () {
+	// Jekyll only knows this page as /404.html, so the requested path has to come from the browser.
+	var path = window.location.pathname;
+	if (path === "/404.html") return;
+	try { path = decodeURI(path); } catch (e) { /* malformed escape: show it as typed */ }
+	var code = document.createElement("code");
+	code.textContent = path;
+	document.getElementById("notfound-path").replaceChildren("Nothing exists at ", code, ".");
+})();
+</script>
