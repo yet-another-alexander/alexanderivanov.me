@@ -16,7 +16,44 @@
 	<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 	<link rel="manifest" href="/site.webmanifest">
-	<meta name="theme-color" content="#0d0f0d">
+	<meta name="theme-color" content="#0d0f0d" media="(prefers-color-scheme: dark)" id="theme-color-dark">
+	<meta name="theme-color" content="#fbfbf8">
+	<script>
+	// Runs in the head so a saved theme applies before the first paint.
+	(function () {
+		var NEXT = { auto: "light", light: "dark", dark: "auto" };
+		var DARK_MEDIA = { auto: "(prefers-color-scheme: dark)", light: "not all", dark: "all" };
+		var theme = "auto";
+		// Storage can be blocked by the browser; the button then still works for the current page.
+		var load = function () {
+			try {
+				var saved = localStorage.getItem("theme");
+				theme = saved === "light" || saved === "dark" ? saved : "auto";
+			} catch (e) {}
+		};
+		var save = function () {
+			try { localStorage.setItem("theme", theme); } catch (e) {}
+		};
+		var apply = function () {
+			document.documentElement.dataset.theme = theme;
+			document.getElementById("theme-color-dark").media = DARK_MEDIA[theme];
+			var button = document.querySelector(".theme-toggle");
+			if (button) button.textContent = "theme: " + theme;
+		};
+		load();
+		apply();
+		document.addEventListener("DOMContentLoaded", function () {
+			var button = document.querySelector(".theme-toggle");
+			button.addEventListener("click", function () { theme = NEXT[theme]; save(); apply(); });
+			button.hidden = false;
+			apply();
+		});
+		// The back button can restore a page from before the theme was changed.
+		window.addEventListener("pageshow", function (e) {
+			if (e.persisted) { load(); apply(); }
+		});
+	})();
+	</script>
 </head>
 <body{% if page.layout == "post" %} class="post-page"{% endif %}>
 	<div class="container-narrow">
@@ -34,7 +71,8 @@
 		</main>
 
 		<footer class="footer">
-			&copy; 2026 Alexander Ivanov &middot; built with <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a>
+			<span>&copy; 2026 Alexander Ivanov &middot; built with <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a></span>
+			<button class="theme-toggle" type="button" hidden>theme: auto</button>
 		</footer>
 	</div>
 	<script>

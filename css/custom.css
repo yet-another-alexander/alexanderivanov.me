@@ -1,20 +1,22 @@
 /* ============================================================
    alexanderivanov.me — terminal / dev theme
-   Minimal, monospace-accented, auto light/dark.
+   Minimal, monospace-accented, light/dark (system or chosen in the footer).
    ============================================================ */
 
 :root {
-  --bg:        #fbfbf8;
-  --surface:   #ffffff;
-  --text:      #1b1d1a;
-  --muted:     #6b7066;
-  --border:    #e6e6df;
-  --accent:    #18794e;
-  --accent-2:  #126e44;
-  --tag-bg:    #edf3ee;
-  --tag-text:  #1f6b46;
-  --code-bg:   #f3f4ef;
-  --selection: rgba(24, 121, 78, 0.18);
+  color-scheme: light dark;
+
+  --bg:        light-dark(#fbfbf8, #0d0f0d);
+  --surface:   light-dark(#ffffff, #131613);
+  --text:      light-dark(#1b1d1a, #e7e9e3);
+  --muted:     light-dark(#6b7066, #8a917f);
+  --border:    light-dark(#e6e6df, #232722);
+  --accent:    light-dark(#18794e, #4ade80);
+  --accent-2:  light-dark(#126e44, #6ee7a0);
+  --tag-bg:    light-dark(#edf3ee, #16221a);
+  --tag-text:  light-dark(#1f6b46, #6ee7a0);
+  --code-bg:   light-dark(#f3f4ef, #161a16);
+  --selection: light-dark(rgba(24, 121, 78, 0.18), rgba(74, 222, 128, 0.22));
 
   --mono: "SFMono-Regular", "JetBrains Mono", "Fira Code", "Cascadia Code", Menlo, Consolas, monospace;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -22,22 +24,14 @@
   --maxw: 720px;
 }
 
+/* The theme button in the footer sets data-theme; without it the system setting decides. */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"]  { color-scheme: dark; }
+
 @media (prefers-color-scheme: dark) {
-  :root {
-    --bg:        #0d0f0d;
-    --surface:   #131613;
-    --text:      #e7e9e3;
-    --muted:     #8a917f;
-    --border:    #232722;
-    --accent:    #4ade80;
-    --accent-2:  #6ee7a0;
-    --tag-bg:    #16221a;
-    --tag-text:  #6ee7a0;
-    --code-bg:   #161a16;
-    --selection: rgba(74, 222, 128, 0.22);
-  }
-  .post-image, .img-rounded { filter: brightness(0.92); }
+  :root:not([data-theme="light"]) :is(.post-image, .img-rounded) { filter: brightness(0.92); }
 }
+:root[data-theme="dark"] :is(.post-image, .img-rounded) { filter: brightness(0.92); }
 
 * { box-sizing: border-box; }
 
@@ -353,6 +347,10 @@ hr { border: none; border-top: 1px solid var(--border); margin: 36px 0; }
 
 /* ---------- Footer ---------- */
 .footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 20px;
   flex-shrink: 0;
   padding: 20px 0 30px;
   margin-top: 48px;
@@ -363,6 +361,15 @@ hr { border: none; border-top: 1px solid var(--border); margin: 36px 0; }
 }
 .footer a { color: var(--muted); border-bottom: 1px solid var(--border); }
 .footer a:hover { color: var(--accent); }
+.theme-toggle {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.theme-toggle:hover { color: var(--accent); }
 
 /* ---------- Reading time (tiny annotation inside the title) ---------- */
 h1 .read-time {
